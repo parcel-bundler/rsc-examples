@@ -15,7 +15,7 @@ let updateRoot = hydrate({
 // and in a React transition, stream in the new page. Once complete, we'll pushState to 
 // update the URL in the browser.
 async function navigate(pathname: string, push = false) {
-  let res = fetchRSC<ReactElement>(pathname.replace('.html', '.rsc'));
+  let res = await fetchRSC<ReactElement>(pathname.replace('.html', '.rsc'));
   updateRoot(res, () => {
     if (push) {
       history.pushState(null, '', pathname);
